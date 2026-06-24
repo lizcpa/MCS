@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: MSCAI
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/mcs?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+    open-in-view: false
+
+# ===== AI 配置(走 OpenAI 兼容协议) =====
+# 切换服务商,只改 base-url + model:
+#   火山方舟 DeepSeek :https://ark.cn-beijing.volces.com/api/v3  model: deepseek-v4-flash-260425
+#   小米 MiMo Token Plan:https://token-plan-cn.xiaomimimo.com/v1  model: mimo-v2.5-pro
+#   阿里云百炼         :https://dashscope.aliyuncs.com/compatible-mode  model: qwen-turbo
+#   DeepSeek 官方      :https://api.deepseek.com/v1              model: deepseek-v4-flash
+#   OpenAI 官方       :https://api.openai.com/v1                model: gpt-4o-mini
+ai:
+  api-key: "YOUR-ARK_API_KEY"
+  base-url: "YOUR-URL"
+  model: "YOUR-MODEL"
+
+server:
+  port: 8080
+
+# 文件上传配置
+spring.servlet.multipart:
+  max-file-size: 10MB
+  max-request-size: 20MB
+
+# 上传目录
+app:
+  upload:
+    dir: uploads
+
+jwt:
+  # 至少 32 字节,生产环境务必改成强随机串
+  secret: "mscai-secret-key-please-change-me-in-production-32bytes"
+  # token 有效期(秒),默认 24 小时
+  expiration: 86400
+  # 请求头名称
+  header: Authorization
+  # token 前缀
+  prefix: "Bearer "
+
+# ===== Spring Boot Actuator =====
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+  info:
+    env:
+      enabled: true
